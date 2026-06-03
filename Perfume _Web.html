@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURÉA — Luxury Perfumes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A96E;--gold-l:#E8D5A3;--gold-d:#8B6914;
+  --deep:#07050300;--bg:#0a0703;--warm:#130d05;
+  --cream:#F5EDD8;--tl:rgba(245,237,216,.85);--tm:rgba(201,169,110,.55);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Lato',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+
+.cursor{position:fixed;width:9px;height:9px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+.cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(201,169,110,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+.cursor.big{width:18px;height:18px;background:var(--gold-l)}
+.cursor-ring.big{width:58px;height:58px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.8rem 5%;background:linear-gradient(to bottom,rgba(10,7,3,.97),transparent)}
+.nav-logo{font-family:'Cinzel',serif;font-size:1.5rem;letter-spacing:.3em;color:var(--gold)}
+.nav-links{display:flex;gap:3rem;list-style:none}
+.nav-links a{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--tl);text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 70% 50%,#2a1800 0%,#0a0703 60%,#07050300 100%)}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-inner{position:relative;z-index:10;width:100%;padding:0 5%;display:flex;align-items:center;gap:8%}
+.hero-text{flex:0 0 480px}
+.hero-eyebrow{font-size:.63rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;opacity:0;animation:fadeUp 1s .4s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,6rem);font-weight:300;line-height:1.02;color:var(--cream);margin-bottom:1.4rem;opacity:0;animation:fadeUp 1s .65s forwards}
+.hero-title em{font-style:italic;color:var(--gold-l)}
+.hero-desc{font-size:.88rem;line-height:2.1;color:var(--tl);max-width:400px;margin-bottom:2.4rem;opacity:0;animation:fadeUp 1s .85s forwards}
+.btn{display:inline-block;padding:.95rem 2.5rem;border:1px solid var(--gold);color:var(--gold);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;transition:all .4s;position:relative;overflow:hidden;cursor:none;opacity:0;animation:fadeUp 1s 1.05s forwards}
+.btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s;z-index:-1}
+.btn:hover{color:var(--bg)}
+.btn:hover::before{transform:scaleX(1)}
+.hero-bottle-wrap{flex:1;display:flex;justify-content:center;align-items:center;opacity:0;animation:fadeIn 1.2s 1s forwards}
+.hero-bottle-3d{transform-style:preserve-3d;perspective:900px;cursor:none}
+.hero-bottle-3d svg{filter:drop-shadow(0 20px 60px rgba(201,169,110,.25)) drop-shadow(0 0 30px rgba(180,120,40,.18));transition:transform .1s linear}
+
+/* MARQUEE */
+.marquee-wrap{padding:3rem 0;overflow:hidden;border-top:1px solid rgba(201,169,110,.08);border-bottom:1px solid rgba(201,169,110,.08);background:rgba(201,169,110,.02)}
+.marquee-track{display:flex;gap:3.5rem;animation:marquee 24s linear infinite;width:max-content}
+.marquee-item{display:flex;align-items:center;gap:1.4rem;white-space:nowrap}
+.marquee-item span{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--gold-l);letter-spacing:.1em}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.3}
+
+/* SECTION HEADERS */
+.s-eye{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:1rem}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;color:var(--cream);line-height:1.1}
+.s-title em{font-style:italic;color:var(--gold-l)}
+
+/* COLLECTION */
+#collection{padding:9rem 5%;background:linear-gradient(to bottom,var(--bg),var(--warm),var(--bg))}
+.col-header{text-align:center;margin-bottom:5rem}
+.bottles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;max-width:1200px;margin:0 auto}
+
+/* 3D BOTTLE CARD */
+.bottle-card{perspective:1000px;cursor:none;position:relative}
+.bottle-card-inner{position:relative;transform-style:preserve-3d;transition:transform .08s linear;border:1px solid rgba(201,169,110,.1);background:linear-gradient(160deg,rgba(30,20,8,.95),rgba(15,10,4,.98));padding:2.5rem 1.5rem 2rem}
+.bottle-card-inner::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,169,110,.06) 0%,transparent 50%,rgba(201,169,110,.03) 100%);pointer-events:none}
+.bottle-svg-wrap{display:flex;justify-content:center;align-items:flex-end;height:260px;margin-bottom:1.8rem;position:relative}
+.bottle-svg-wrap svg{filter:drop-shadow(0 12px 35px rgba(0,0,0,.7));transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.bottle-card:hover .bottle-svg-wrap svg{transform:translateY(-8px) scale(1.04)}
+.bottle-shine{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:1px;height:70%;background:linear-gradient(to bottom,rgba(255,255,255,.18),transparent);pointer-events:none}
+.bottle-label{text-align:center}
+.bottle-name{font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.18em;color:var(--cream);margin-bottom:.3rem}
+.bottle-type{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.bottle-notes{font-size:.75rem;line-height:1.9;color:var(--tl);margin-bottom:.9rem;opacity:0;max-height:0;overflow:hidden;transition:opacity .4s,max-height .5s}
+.bottle-card:hover .bottle-notes{opacity:1;max-height:80px}
+.bottle-price{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-l)}
+.bottle-cta{display:inline-block;margin-top:.8rem;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,169,110,.4);padding-bottom:2px;text-decoration:none;cursor:none;transition:border-color .3s}
+.bottle-card:hover .bottle-cta{border-color:var(--gold)}
+
+/* SPOTLIGHT VIEWER */
+#spotlight{padding:8rem 5%;background:linear-gradient(to bottom,var(--warm),var(--bg));display:flex;flex-direction:column;align-items:center}
+.viewer-wrap{width:100%;max-width:1000px;display:flex;gap:0;margin-top:4rem;border:1px solid rgba(201,169,110,.1)}
+.viewer-tabs{display:flex;flex-direction:column;border-right:1px solid rgba(201,169,110,.1);min-width:160px}
+.v-tab{padding:1.4rem 1.6rem;font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--tm);cursor:none;transition:all .3s;border-left:2px solid transparent}
+.v-tab.active{color:var(--gold);border-left-color:var(--gold);background:rgba(201,169,110,.04)}
+.viewer-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 2rem;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(40,25,8,.9),rgba(10,7,3,1));position:relative;overflow:hidden;min-height:420px}
+.viewer-stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.v-bottle{transform-style:preserve-3d;cursor:none;position:relative;z-index:2}
+.v-bottle svg{filter:drop-shadow(0 20px 60px rgba(0,0,0,.8)) drop-shadow(0 0 40px rgba(201,169,110,.2));transition:transform .08s linear}
+.viewer-side{padding:2.5rem 2rem;display:flex;flex-direction:column;justify-content:center;min-width:220px;border-left:1px solid rgba(201,169,110,.1)}
+.v-name{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:.1em;color:var(--cream);margin-bottom:.35rem}
+.v-type{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.v-row{margin-bottom:.8rem}
+.v-lbl{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tm);margin-bottom:.2rem}
+.v-val{font-size:.8rem;color:var(--tl);line-height:1.7}
+.v-price{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-l);margin-top:1.5rem}
+.v-btn{margin-top:1rem;padding:.8rem 1.8rem;border:1px solid var(--gold);color:var(--gold);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;background:transparent;cursor:none;transition:all .3s;font-family:'Lato',sans-serif}
+.v-btn:hover{background:var(--gold);color:var(--bg)}
+.v-hint{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(201,169,110,.5);pointer-events:none;transition:opacity .5s}
+
+/* STORY */
+#story{padding:9rem 5%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;max-width:1200px;margin:0 auto}
+.story-vis{position:relative;aspect-ratio:1}
+.story-vis::before{content:'';position:absolute;top:-1.5rem;left:-1.5rem;right:1.5rem;bottom:1.5rem;border:1px solid rgba(201,169,110,.1);pointer-events:none}
+.story-vis::after{content:'';position:absolute;top:1.5rem;left:1.5rem;right:-1.5rem;bottom:-1.5rem;border:1px solid rgba(201,169,110,.05);pointer-events:none}
+#story-canvas{width:100%;height:100%;display:block}
+.story-text .s-eye,.story-text .s-title{text-align:left}
+.story-text .s-title{margin-bottom:1.8rem}
+.story-body{font-size:.88rem;line-height:2.2;color:var(--tl);margin-bottom:1.3rem}
+.story-stats{display:flex;gap:2.5rem;margin-top:2.8rem;padding-top:2rem;border-top:1px solid rgba(201,169,110,.15)}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--gold);display:block;line-height:1}
+.stat-lbl{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--tm);margin-top:.35rem;display:block}
+
+/* TESTIMONIALS */
+#testi{padding:9rem 5%;max-width:820px;margin:0 auto;text-align:center}
+.testi-inner{position:relative;min-height:200px}
+.testi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .8s;pointer-events:none}
+.testi.on{opacity:1;pointer-events:auto;position:relative}
+.q-mark{font-family:'Cormorant Garamond',serif;font-size:5rem;line-height:.5;color:var(--gold);margin-bottom:1.8rem;opacity:.3}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.2vw,1.6rem);font-style:italic;font-weight:300;line-height:1.75;color:var(--cream);margin-bottom:1.8rem}
+.q-auth{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.t-dots{display:flex;gap:.6rem;justify-content:center;margin-top:2.8rem}
+.t-dot{width:18px;height:1px;background:var(--tm);cursor:none;transition:background .3s,width .3s}
+.t-dot.on{background:var(--gold);width:36px}
+
+/* NEWSLETTER */
+#nl{padding:7rem 5%;text-align:center;position:relative}
+#nl::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.nl-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4vw,3.2rem);font-weight:300;color:var(--cream);margin-bottom:.9rem}
+.nl-sub{font-size:.85rem;color:var(--tl);margin-bottom:2.8rem;line-height:1.9}
+.nl-form{display:flex;max-width:450px;margin:0 auto;border:1px solid rgba(201,169,110,.28)}
+.nl-form input{flex:1;padding:1rem 1.4rem;background:transparent;border:none;color:var(--cream);font-family:'Lato',sans-serif;font-size:.83rem;outline:none}
+.nl-form input::placeholder{color:var(--tm)}
+.nl-form button{padding:1rem 1.6rem;background:var(--gold);border:none;color:var(--bg);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;cursor:none;font-family:'Lato',sans-serif;transition:background .3s}
+.nl-form button:hover{background:var(--gold-l)}
+footer{padding:3rem 5%;border-top:1px solid rgba(201,169,110,.08);display:flex;justify-content:space-between;align-items:center}
+.f-logo{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:.3em;color:var(--gold)}
+.f-copy{font-size:.68rem;color:var(--tm)}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s,transform .9s}
+.reveal.vis{opacity:1;transform:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+</style>
+</head>
+<body>
+<div class="cursor" id="C"></div>
+<div class="cursor-ring" id="CR"></div>
+
+<nav>
+  <div class="nav-logo">AURÉA</div>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#spotlight">360° View</a></li>
+    <li><a href="#story">Our Craft</a></li>
+    <li><a href="#nl">Atelier</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Maison de Parfum · Est. 1987</p>
+      <h1 class="hero-title">Wear your <em>most radiant</em> self</h1>
+      <p class="hero-desc">Each bottle holds a story — rare florals from Grasse, aged woods from the Atlas Mountains, and resins that have perfumed civilizations for millennia.</p>
+      <a href="#collection" class="btn">Explore Collection</a>
+    </div>
+    <div class="hero-bottle-wrap">
+      <div class="hero-bottle-3d" id="heroBotWrap">
+        <!-- HERO BOTTLE SVG — large amber flacon -->
+        <svg id="heroBot" width="220" height="400" viewBox="0 0 220 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hbg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7a3e00" stop-opacity="0.9"/>
+              <stop offset="30%" stop-color="#c8780a" stop-opacity="0.95"/>
+              <stop offset="60%" stop-color="#e8a030" stop-opacity="1"/>
+              <stop offset="80%" stop-color="#c8780a" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#5a2d00" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="hcap" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e8d5a3"/>
+              <stop offset="40%" stop-color="#c9a96e"/>
+              <stop offset="100%" stop-color="#8b6914"/>
+            </linearGradient>
+            <linearGradient id="hshine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="transparent"/>
+              <stop offset="35%" stop-color="rgba(255,255,255,0.25)"/>
+              <stop offset="50%" stop-color="rgba(255,255,255,0.4)"/>
+              <stop offset="65%" stop-color="rgba(255,255,255,0.1)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+            <linearGradient id="hliq" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#d4600a" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#ff9a44" stop-opacity="0.3"/>
+            </linearGradient>
+            <radialGradient id="hglow" cx="50%" cy="60%" r="50%">
+              <stop offset="0%" stop-color="#d4780a" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#d4780a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- glow -->
+          <ellipse cx="110" cy="260" rx="80" ry="100" fill="url(#hglow)"/>
+          <!-- bottle body -->
+          <path d="M60,330 Q55,340 58,355 Q62,370 110,372 Q158,370 162,355 Q165,340 160,330 L155,180 Q158,165 155,145 Q150,125 140,115 L138,80 Q145,70 145,55 Q145,40 110,38 Q75,40 75,55 Q75,70 82,80 L80,115 Q70,125 65,145 Q62,165 65,180 Z" fill="url(#hbg)"/>
+          <!-- liquid fill -->
+          <path d="M68,300 Q67,320 70,335 L65,180 Q67,162 70,148 L150,148 Q153,162 155,180 L150,335 Q153,320 152,300 Z" fill="url(#hliq)" opacity="0.6"/>
+          <!-- label panel -->
+          <rect x="72" y="170" width="76" height="130" rx="3" fill="rgba(255,248,220,0.08)" stroke="rgba(201,169,110,0.5)" stroke-width="0.8"/>
+          <rect x="76" y="174" width="68" height="122" rx="2" fill="none" stroke="rgba(201,169,110,0.25)" stroke-width="0.5"/>
+          <!-- label text lines -->
+          <text x="110" y="195" text-anchor="middle" font-family="serif" font-size="7" fill="#C9A96E" letter-spacing="3">AURÉA</text>
+          <line x1="82" y1="200" x2="138" y2="200" stroke="#C9A96E" stroke-width="0.5" opacity="0.6"/>
+          <text x="110" y="225" text-anchor="middle" font-family="serif" font-size="14" font-weight="400" fill="#F5EDD8">NUIT</text>
+          <text x="110" y="242" text-anchor="middle" font-family="serif" font-size="11" font-style="italic" fill="#E8D5A3">d'Or</text>
+          <text x="110" y="258" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#C9A96E" letter-spacing="2">EAU DE PARFUM</text>
+          <line x1="88" y1="264" x2="132" y2="264" stroke="#C9A96E" stroke-width="0.5" opacity="0.4"/>
+          <text x="110" y="278" text-anchor="middle" font-family="serif" font-size="5.5" font-style="italic" fill="rgba(245,237,216,0.5)">Maison de Parfum</text>
+          <!-- shine overlay -->
+          <path d="M60,330 Q55,340 58,355 Q62,370 110,372 Q158,370 162,355 Q165,340 160,330 L155,180 Q158,165 155,145 Q150,125 140,115 L138,80 Q145,70 145,55 Q145,40 110,38 Q75,40 75,55 Q75,70 82,80 L80,115 Q70,125 65,145 Q62,165 65,180 Z" fill="url(#hshine)"/>
+          <!-- gold neck ring -->
+          <rect x="78" y="112" width="64" height="6" rx="3" fill="url(#hcap)" opacity="0.9"/>
+          <!-- gold base band -->
+          <rect x="60" y="326" width="100" height="6" rx="3" fill="url(#hcap)" opacity="0.8"/>
+          <!-- cap -->
+          <rect x="85" y="30" width="50" height="42" rx="4" fill="url(#hcap)"/>
+          <rect x="87" y="32" width="46" height="38" rx="3" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+          <!-- cap dome top -->
+          <ellipse cx="110" cy="30" rx="25" ry="6" fill="#e8d5a3"/>
+          <!-- cap shine -->
+          <rect x="92" y="34" width="8" height="32" rx="4" fill="rgba(255,255,255,0.18)"/>
+          <!-- spray nozzle -->
+          <rect x="107" y="8" width="6" height="24" rx="2" fill="#c9a96e"/>
+          <ellipse cx="110" cy="8" rx="5" ry="3" fill="#e8d5a3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.7rem;opacity:0;animation:fadeIn 1s 1.8s forwards">
+    <span style="font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);writing-mode:vertical-rl">Scroll</span>
+    <div style="width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:floatY 2s infinite"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>Grasse Rose</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Oud Wood</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Bergamot</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>White Musk</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Sandalwood</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Iris Root</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Ambergris</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Jasmine Sambac</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Vetiver</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Ylang-Ylang</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Grasse Rose</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Oud Wood</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Bergamot</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>White Musk</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Sandalwood</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Iris Root</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Ambergris</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Jasmine Sambac</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Vetiver</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Ylang-Ylang</span><div class="marquee-dot"></div></div>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="col-header reveal">
+    <span class="s-eye">Our Finest Creations</span>
+    <h2 class="s-title">Highly <em>Recommended</em></h2>
+  </div>
+  <div class="bottles-grid">
+
+    <!-- Card 1: Nuit d'Or amber -->
+    <div class="bottle-card reveal" id="card0">
+      <div class="bottle-card-inner">
+        <div class="bottle-svg-wrap">
+          <div class="bottle-shine"></div>
+          <svg width="110" height="250" viewBox="0 0 110 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="b0g" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6a3200"/>
+                <stop offset="35%" stop-color="#c8780a"/>
+                <stop offset="60%" stop-color="#f0a030"/>
+                <stop offset="85%" stop-color="#c8780a"/>
+                <stop offset="100%" stop-color="#5a2800"/>
+              </linearGradient>
+              <linearGradient id="b0c" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e8d5a3"/>
+                <stop offset="60%" stop-color="#c9a96e"/>
+                <stop offset="100%" stop-color="#8b6914"/>
+              </linearGradient>
+              <linearGradient id="b0s" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="transparent"/>
+                <stop offset="40%" stop-color="rgba(255,255,255,0.3)"/>
+                <stop offset="55%" stop-color="rgba(255,255,255,0.45)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+            <!-- body -->
+            <path d="M28,210 Q26,218 28,228 Q32,238 55,240 Q78,238 82,228 Q84,218 82,210 L79,110 Q82,100 80,85 Q77,72 70,65 L69,44 Q73,38 73,28 Q73,18 55,17 Q37,18 37,28 Q37,38 41,44 L40,65 Q33,72 30,85 Q28,100 31,110 Z" fill="url(#b0g)"/>
+            <!-- liquid -->
+            <path d="M33,185 L32,110 Q34,97 37,88 L73,88 Q76,97 78,110 L77,185 Z" fill="#d4680a" opacity="0.45"/>
+            <!-- label -->
+            <rect x="36" y="105" width="38" height="75" rx="2" fill="rgba(255,248,215,0.07)" stroke="rgba(201,169,110,0.5)" stroke-width="0.7"/>
+            <text x="55" y="120" text-anchor="middle" font-family="serif" font-size="4.5" fill="#C9A96E" letter-spacing="2">AURÉA</text>
+            <line x1="40" y1="124" x2="70" y2="124" stroke="#C9A96E" stroke-width="0.5" opacity="0.5"/>
+            <text x="55" y="141" text-anchor="middle" font-family="serif" font-size="11" fill="#F5EDD8">NUIT</text>
+            <text x="55" y="154" text-anchor="middle" font-family="serif" font-size="8" font-style="italic" fill="#E8D5A3">d'Or</text>
+            <text x="55" y="165" text-anchor="middle" font-family="sans-serif" font-size="4" fill="#C9A96E" letter-spacing="1.5">EAU DE PARFUM</text>
+            <!-- shine -->
+            <path d="M28,210 Q26,218 28,228 Q32,238 55,240 Q78,238 82,228 Q84,218 82,210 L79,110 Q82,100 80,85 Q77,72 70,65 L69,44 Q73,38 73,28 Q73,18 55,17 Q37,18 37,28 Q37,38 41,44 L40,65 Q33,72 30,85 Q28,100 31,110 Z" fill="url(#b0s)"/>
+            <!-- neck ring -->
+            <rect x="39" y="62" width="32" height="5" rx="2.5" fill="url(#b0c)"/>
+            <!-- base band -->
+            <rect x="28" y="207" width="54" height="5" rx="2.5" fill="url(#b0c)" opacity="0.85"/>
+            <!-- cap -->
+            <rect x="42" y="14" width="26" height="28" rx="3" fill="url(#b0c)"/>
+            <rect x="44" y="16" width="22" height="24" rx="2" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+            <ellipse cx="55" cy="14" rx="13" ry="4" fill="#e8d5a3"/>
+            <rect x="47" y="17" width="4" height="22" rx="2" fill="rgba(255,255,255,0.18)"/>
+            <rect x="53" y="4" width="4" height="12" rx="2" fill="#c9a96e"/>
+            <ellipse cx="55" cy="4" rx="4" ry="2.5" fill="#e8d5a3"/>
+          </svg>
+        </div>
+        <div class="bottle-label">
+          <div class="bottle-name">NUIT D'OR</div>
+          <div class="bottle-type">Eau de Parfum · Oriental</div>
+          <div class="bottle-notes">Bergamot &amp; Saffron · Rose &amp; Oud · Amber Musk</div>
+          <div class="bottle-price">₹8,500</div>
+          <a href="#spotlight" class="bottle-cta">View in 360°</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Brume Bleue blue -->
+    <div class="bottle-card reveal" id="card1">
+      <div class="bottle-card-inner">
+        <div class="bottle-svg-wrap">
+          <div class="bottle-shine"></div>
+          <svg width="100" height="250" viewBox="0 0 100 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="b1g" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#071e40"/>
+                <stop offset="30%" stop-color="#1060a8"/>
+                <stop offset="58%" stop-color="#2890e0"/>
+                <stop offset="80%" stop-color="#1060a8"/>
+                <stop offset="100%" stop-color="#071428"/>
+              </linearGradient>
+              <linearGradient id="b1c" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e8d5a3"/>
+                <stop offset="60%" stop-color="#c9a96e"/>
+                <stop offset="100%" stop-color="#8b6914"/>
+              </linearGradient>
+              <linearGradient id="b1s" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="transparent"/>
+                <stop offset="38%" stop-color="rgba(100,200,255,0.25)"/>
+                <stop offset="52%" stop-color="rgba(180,240,255,0.45)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+            <!-- round-shouldered body -->
+            <path d="M18,195 Q14,210 16,225 Q20,240 50,242 Q80,240 84,225 Q86,210 82,195 Q88,160 88,130 Q88,95 80,80 Q74,68 65,62 L64,44 Q68,38 68,28 Q68,18 50,17 Q32,18 32,28 Q32,38 36,44 L35,62 Q26,68 20,80 Q12,95 12,130 Q12,160 18,195 Z" fill="url(#b1g)"/>
+            <!-- liquid -->
+            <path d="M19,175 Q18,185 19,195 Q24,158 24,128 Q24,100 30,86 L70,86 Q76,100 76,128 Q76,158 81,195 Q82,185 81,175 Q80,140 80,115 Q80,90 74,78 L26,78 Q20,90 20,115 Q20,140 19,175 Z" fill="#1878c8" opacity="0.4"/>
+            <!-- label -->
+            <rect x="30" y="100" width="40" height="78" rx="3" fill="rgba(200,230,255,0.06)" stroke="rgba(100,180,255,0.45)" stroke-width="0.7"/>
+            <text x="50" y="116" text-anchor="middle" font-family="serif" font-size="4.5" fill="#a0d0f0" letter-spacing="2">AURÉA</text>
+            <line x1="35" y1="120" x2="65" y2="120" stroke="#a0d0f0" stroke-width="0.5" opacity="0.5"/>
+            <text x="50" y="139" text-anchor="middle" font-family="serif" font-size="9.5" fill="#F5EDD8">BRUME</text>
+            <text x="50" y="153" text-anchor="middle" font-family="serif" font-size="9" font-style="italic" fill="#b0d8f5">Bleue</text>
+            <text x="50" y="164" text-anchor="middle" font-family="sans-serif" font-size="4" fill="#a0d0f0" letter-spacing="1.5">EAU DE TOILETTE</text>
+            <!-- shine -->
+            <path d="M18,195 Q14,210 16,225 Q20,240 50,242 Q80,240 84,225 Q86,210 82,195 Q88,160 88,130 Q88,95 80,80 Q74,68 65,62 L64,44 Q68,38 68,28 Q68,18 50,17 Q32,18 32,28 Q32,38 36,44 L35,62 Q26,68 20,80 Q12,95 12,130 Q12,160 18,195 Z" fill="url(#b1s)"/>
+            <!-- neck ring -->
+            <rect x="34" y="60" width="32" height="5" rx="2.5" fill="url(#b1c)"/>
+            <!-- base band -->
+            <rect x="16" y="193" width="68" height="5" rx="2.5" fill="url(#b1c)" opacity="0.85"/>
+            <!-- wide cap -->
+            <rect x="36" y="14" width="28" height="28" rx="4" fill="url(#b1c)"/>
+            <ellipse cx="50" cy="14" rx="14" ry="4.5" fill="#e8d5a3"/>
+            <rect x="41" y="17" width="5" height="23" rx="2.5" fill="rgba(255,255,255,0.18)"/>
+            <rect x="48" y="4" width="4" height="12" rx="2" fill="#c9a96e"/>
+            <ellipse cx="50" cy="4" rx="4" ry="2.5" fill="#e8d5a3"/>
+          </svg>
+        </div>
+        <div class="bottle-label">
+          <div class="bottle-name">BRUME BLEUE</div>
+          <div class="bottle-type">Eau de Toilette · Aquatic</div>
+          <div class="bottle-notes">Sea Salt &amp; Citrus · Iris &amp; Violet · Vetiver Cedar</div>
+          <div class="bottle-price">₹6,200</div>
+          <a href="#spotlight" class="bottle-cta">View in 360°</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Rose Éternelle pink/rose -->
+    <div class="bottle-card reveal" id="card2">
+      <div class="bottle-card-inner">
+        <div class="bottle-svg-wrap">
+          <div class="bottle-shine"></div>
+          <svg width="105" height="250" viewBox="0 0 105 250" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="b2g" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#5a0828"/>
+                <stop offset="30%" stop-color="#a81850"/>
+                <stop offset="58%" stop-color="#e04080"/>
+                <stop offset="80%" stop-color="#a81850"/>
+                <stop offset="100%" stop-color="#480620"/>
+              </linearGradient>
+              <linearGradient id="b2c" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e8d5a3"/>
+                <stop offset="60%" stop-color="#c9a96e"/>
+                <stop offset="100%" stop-color="#8b6914"/>
+              </linearGradient>
+              <linearGradient id="b2s" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="transparent"/>
+                <stop offset="38%" stop-color="rgba(255,150,200,0.2)"/>
+                <stop offset="52%" stop-color="rgba(255,200,220,0.42)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+            <!-- elegant flacon body -->
+            <path d="M26,205 Q24,215 26,228 Q30,240 52.5,242 Q75,240 79,228 Q81,215 79,205 L78,115 Q82,102 80,86 Q78,72 72,64 L70,44 Q75,38 75,27 Q75,16 52.5,15 Q30,16 30,27 Q30,38 35,44 L33,64 Q27,72 25,86 Q23,102 27,115 Z" fill="url(#b2g)"/>
+            <!-- liquid -->
+            <path d="M31,180 L30,115 Q32,100 36,90 L69,90 Q73,100 75,115 L74,180 Z" fill="#c03060" opacity="0.4"/>
+            <!-- decorative panel lines -->
+            <rect x="33" y="108" width="39" height="80" rx="2" fill="rgba(255,210,230,0.06)" stroke="rgba(220,100,160,0.45)" stroke-width="0.7"/>
+            <text x="52.5" y="124" text-anchor="middle" font-family="serif" font-size="4.5" fill="#f0a0c0" letter-spacing="2">AURÉA</text>
+            <line x1="38" y1="128" x2="67" y2="128" stroke="#f0a0c0" stroke-width="0.5" opacity="0.5"/>
+            <text x="52.5" y="145" text-anchor="middle" font-family="serif" font-size="9" fill="#F5EDD8">ROSE</text>
+            <text x="52.5" y="158" text-anchor="middle" font-family="serif" font-size="8" font-style="italic" fill="#f5c0d5">Éternelle</text>
+            <text x="52.5" y="169" text-anchor="middle" font-family="sans-serif" font-size="4" fill="#f0a0c0" letter-spacing="1.5">EXTRAIT</text>
+            <!-- rose motif -->
+            <circle cx="52.5" cy="180" r="5" fill="none" stroke="rgba(240,160,190,0.35)" stroke-width="0.5"/>
+            <circle cx="52.5" cy="180" r="3" fill="none" stroke="rgba(240,160,190,0.25)" stroke-width="0.5"/>
+            <!-- shine -->
+            <path d="M26,205 Q24,215 26,228 Q30,240 52.5,242 Q75,240 79,228 Q81,215 79,205 L78,115 Q82,102 80,86 Q78,72 72,64 L70,44 Q75,38 75,27 Q75,16 52.5,15 Q30,16 30,27 Q30,38 35,44 L33,64 Q27,72 25,86 Q23,102 27,115 Z" fill="url(#b2s)"/>
+            <!-- neck ring -->
+            <rect x="33" y="61" width="39" height="5" rx="2.5" fill="url(#b2c)"/>
+            <!-- base band -->
+            <rect x="25" y="202" width="55" height="5" rx="2.5" fill="url(#b2c)" opacity="0.85"/>
+            <!-- tall rectangular cap -->
+            <rect x="37" y="10" width="31" height="32" rx="3" fill="url(#b2c)"/>
+            <ellipse cx="52.5" cy="10" rx="15.5" ry="4.5" fill="#e8d5a3"/>
+            <rect x="42" y="13" width="5" height="26" rx="2.5" fill="rgba(255,255,255,0.18)"/>
+            <rect x="50" y="2" width="5" height="10" rx="2" fill="#c9a96e"/>
+            <ellipse cx="52.5" cy="2" rx="4.5" ry="3" fill="#e8d5a3"/>
+          </svg>
+        </div>
+        <div class="bottle-label">
+          <div class="bottle-name">ROSE ÉTERNELLE</div>
+          <div class="bottle-type">Extrait de Parfum · Floral</div>
+          <div class="bottle-notes">Pink Pepper &amp; Lychee · Grasse Rose · Patchouli</div>
+          <div class="bottle-price">₹11,000</div>
+          <a href="#spotlight" class="bottle-cta">View in 360°</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 360 SPOTLIGHT -->
+<section id="spotlight">
+  <div class="reveal" style="text-align:center">
+    <span class="s-eye">Interactive 3D Showcase</span>
+    <h2 class="s-title">Explore Every <em>Angle</em></h2>
+    <p style="font-size:.8rem;color:var(--tm);margin-top:.6rem;letter-spacing:.15em">Drag to rotate &nbsp;·&nbsp; Click tabs to switch</p>
+  </div>
+  <div class="viewer-wrap reveal">
+    <div class="viewer-tabs" id="vTabs">
+      <div class="v-tab active" data-i="0">Nuit d'Or</div>
+      <div class="v-tab" data-i="1">Brume Bleue</div>
+      <div class="v-tab" data-i="2">Rose Éternelle</div>
+      <div class="v-tab" data-i="3">Oud Noir</div>
+    </div>
+    <div class="viewer-stage" id="vStage">
+      <canvas id="vCanvas"></canvas>
+      <div class="v-bottle" id="vBottle"></div>
+      <div class="v-hint" id="vHint">⟳ Drag to rotate</div>
+    </div>
+    <div class="viewer-side" id="vSide">
+      <div class="v-name" id="vN">NUIT D'OR</div>
+      <div class="v-type" id="vT">Eau de Parfum · Oriental</div>
+      <div class="v-row"><div class="v-lbl">Top Notes</div><div class="v-val" id="vTop">Bergamot, Saffron, Cardamom</div></div>
+      <div class="v-row"><div class="v-lbl">Heart</div><div class="v-val" id="vHeart">Rose Absolute, Oud Wood</div></div>
+      <div class="v-row"><div class="v-lbl">Base</div><div class="v-val" id="vBase">Amber, Musk, Sandalwood</div></div>
+      <div class="v-price" id="vPrice">₹8,500</div>
+      <button class="v-btn">Add to Collection</button>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-vis reveal">
+    <canvas id="story-canvas"></canvas>
+  </div>
+  <div class="story-text reveal">
+    <span class="s-eye">The AURÉA Story</span>
+    <h2 class="s-title" style="text-align:left">Crafted with <em>devotion</em>,<br>bottled with love</h2>
+    <p class="story-body">Every fragrance begins in the sunlit fields of Grasse, where four generations of master perfumers have walked the same paths, selecting only the finest raw materials at peak bloom.</p>
+    <p class="story-body">We believe perfume is not merely a scent — it is an invisible garment, a second skin that tells the world who you are before you speak a single word.</p>
+    <a href="#" class="btn" style="opacity:1;animation:none">Our Heritage</a>
+    <div class="story-stats">
+      <div><span class="stat-val">37</span><span class="stat-lbl">Years</span></div>
+      <div><span class="stat-val">86</span><span class="stat-lbl">Creations</span></div>
+      <div><span class="stat-val">140+</span><span class="stat-lbl">Ingredients</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="reveal" style="text-align:center;margin-bottom:4rem">
+    <span class="s-eye">Voices</span>
+    <h2 class="s-title">What <em>they say</em></h2>
+  </div>
+  <div class="testi-inner">
+    <div class="testi on">
+      <div class="q-mark">"</div>
+      <p class="q-text">Nuit d'Or changed how I experience fragrance entirely. It's not just a scent — it's a state of mind, a memory before it happens.</p>
+      <span class="q-auth">— Priya Mehta, Mumbai</span>
+    </div>
+    <div class="testi">
+      <div class="q-mark">"</div>
+      <p class="q-text">I've worn luxury fragrances for twenty years. AURÉA stands alone. The depth and longevity of Rose Éternelle is simply unmatched.</p>
+      <span class="q-auth">— Arjun Krishnaswamy, Chennai</span>
+    </div>
+    <div class="testi">
+      <div class="q-mark">"</div>
+      <p class="q-text">Brume Bleue is the ocean captured in glass. Every spray takes me somewhere I've never been but somehow already love.</p>
+      <span class="q-auth">— Anika Subramaniam, Bengaluru</span>
+    </div>
+  </div>
+  <div class="t-dots">
+    <div class="t-dot on" onclick="setT(0)"></div>
+    <div class="t-dot" onclick="setT(1)"></div>
+    <div class="t-dot" onclick="setT(2)"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="nl">
+  <h2 class="nl-title reveal">Join the <em style="font-family:'Cormorant Garamond',serif;color:var(--gold-l)">Atelier</em></h2>
+  <p class="nl-sub reveal">Be first to experience new creations, private events, and the stories behind each bottle.</p>
+  <div class="nl-form reveal">
+    <input type="email" placeholder="Your email address">
+    <button type="button">Subscribe</button>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">AURÉA</div>
+  <div class="f-copy">© 2026 AURÉA Maison de Parfum. All rights reserved.</div>
+</footer>
+
+<script>
+// ── CURSOR ──────────────────────────────────────
+const C=document.getElementById('C'),CR=document.getElementById('CR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.left=mx+'px';C.style.top=my+'px'});
+(function ar(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;CR.style.left=rx+'px';CR.style.top=ry+'px';requestAnimationFrame(ar)})();
+document.querySelectorAll('a,button,.bottle-card,.v-tab,.t-dot').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{C.classList.add('big');CR.classList.add('big')});
+  el.addEventListener('mouseleave',()=>{C.classList.remove('big');CR.classList.remove('big')});
+});
+
+// ── HERO PARTICLES ───────────────────────────────
+(function(){
+  const cv=document.getElementById('hero-canvas');
+  function sz(){cv.width=cv.parentElement.clientWidth;cv.height=cv.parentElement.clientHeight}
+  sz();window.addEventListener('resize',sz);
+  const ctx=cv.getContext('2d');
+  const P=[];for(let i=0;i<90;i++)P.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,a:Math.random()});
+  function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.a+=.004;
+      if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;
+      if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;
+      const op=.15+Math.sin(p.a)*.12;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(201,169,110,${op})`;ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ── HERO 3D MOUSE TILT ────────────────────────────
+(function(){
+  const wrap=document.getElementById('heroBotWrap');
+  const svg=document.getElementById('heroBot');
+  document.addEventListener('mousemove',e=>{
+    const px=(e.clientX/window.innerWidth-.5)*2;
+    const py=(e.clientY/window.innerHeight-.5)*2;
+    svg.style.transform=`perspective(900px) rotateY(${px*18}deg) rotateX(${-py*10}deg)`;
+  });
+})();
+
+// ── CARD 3D MOUSE TILT ────────────────────────────
+document.querySelectorAll('.bottle-card').forEach(card=>{
+  const inner=card.querySelector('.bottle-card-inner');
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width-.5;
+    const py=(e.clientY-r.top)/r.height-.5;
+    inner.style.transform=`perspective(800px) rotateY(${px*22}deg) rotateX(${-py*14}deg) scale3d(1.03,1.03,1.03)`;
+  });
+  card.addEventListener('mouseleave',()=>{inner.style.transform='perspective(800px) rotateY(0) rotateX(0) scale3d(1,1,1)'});
+});
+
+// ── VIEWER DATA ───────────────────────────────────
+const FRAGS=[
+  {n:'NUIT D\'OR',t:'Eau de Parfum · Oriental',top:'Bergamot, Saffron, Cardamom',heart:'Rose Absolute, Oud Wood',base:'Amber, Musk, Sandalwood',price:'₹8,500',svg:`
+    <svg width="160" height="300" viewBox="0 0 160 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="vg0" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#5a2800"/>
+          <stop offset="28%" stop-color="#c8780a"/>
+          <stop offset="55%" stop-color="#f0a838"/>
+          <stop offset="78%" stop-color="#c8780a"/>
+          <stop offset="100%" stop-color="#4a2000"/>
+        </linearGradient>
+        <linearGradient id="vc0" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f0deb0"/><stop offset="60%" stop-color="#c9a96e"/><stop offset="100%" stop-color="#7a5a10"/>
+        </linearGradient>
+        <linearGradient id="vs0" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="35%" stop-color="rgba(255,255,255,0.28)"/>
+          <stop offset="50%" stop-color="rgba(255,255,255,0.46)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <radialGradient id="vgl0" cx="50%" cy="65%" r="45%">
+          <stop offset="0%" stop-color="#d47018" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#d47018" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="80" cy="200" rx="65" ry="85" fill="url(#vgl0)"/>
+      <path d="M35,255 Q32,265 34,278 Q38,292 80,294 Q122,292 126,278 Q128,265 125,255 L121,142 Q125,128 122,108 Q118,90 108,80 L106,55 Q112,47 112,34 Q112,20 80,18 Q48,20 48,34 Q48,47 54,55 L52,80 Q42,90 38,108 Q35,128 39,142 Z" fill="url(#vg0)"/>
+      <path d="M42,230 L41,142 Q43,126 46,112 L114,112 Q117,126 119,142 L118,230 Z" fill="#d06010" opacity="0.4"/>
+      <rect x="50" y="135" width="60" height="100" rx="3" fill="rgba(255,245,210,0.07)" stroke="rgba(201,169,110,0.5)" stroke-width="1"/>
+      <rect x="54" y="139" width="52" height="92" rx="2" fill="none" stroke="rgba(201,169,110,0.22)" stroke-width="0.6"/>
+      <text x="80" y="157" text-anchor="middle" font-family="serif" font-size="7" fill="#C9A96E" letter-spacing="3">AURÉA</text>
+      <line x1="58" y1="163" x2="102" y2="163" stroke="#C9A96E" stroke-width="0.7" opacity="0.55"/>
+      <text x="80" y="187" text-anchor="middle" font-family="serif" font-size="18" fill="#F5EDD8">NUIT</text>
+      <text x="80" y="206" text-anchor="middle" font-family="serif" font-size="13" font-style="italic" fill="#E8D5A3">d'Or</text>
+      <text x="80" y="220" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#C9A96E" letter-spacing="2">EAU DE PARFUM</text>
+      <line x1="60" y1="226" x2="100" y2="226" stroke="#C9A96E" stroke-width="0.5" opacity="0.38"/>
+      <text x="80" y="238" text-anchor="middle" font-family="serif" font-size="6" font-style="italic" fill="rgba(245,237,216,0.4)">Maison de Parfum</text>
+      <path d="M35,255 Q32,265 34,278 Q38,292 80,294 Q122,292 126,278 Q128,265 125,255 L121,142 Q125,128 122,108 Q118,90 108,80 L106,55 Q112,47 112,34 Q112,20 80,18 Q48,20 48,34 Q48,47 54,55 L52,80 Q42,90 38,108 Q35,128 39,142 Z" fill="url(#vs0)"/>
+      <rect x="52" y="77" width="56" height="7" rx="3.5" fill="url(#vc0)"/>
+      <rect x="35" y="250" width="90" height="7" rx="3.5" fill="url(#vc0)" opacity="0.9"/>
+      <rect x="58" y="15" width="44" height="38" rx="5" fill="url(#vc0)"/>
+      <rect x="61" y="18" width="38" height="32" rx="4" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/>
+      <ellipse cx="80" cy="15" rx="22" ry="6" fill="#f0deb0"/>
+      <rect x="65" y="19" width="7" height="30" rx="3.5" fill="rgba(255,255,255,0.2)"/>
+      <rect x="77" y="4" width="6" height="13" rx="3" fill="#c9a96e"/>
+      <ellipse cx="80" cy="4" rx="6" ry="3.5" fill="#f0deb0"/>
+    </svg>`
+  },
+  {n:'BRUME BLEUE',t:'Eau de Toilette · Aquatic',top:'Sea Salt, Bergamot, Citrus',heart:'Iris, Violet, Jasmine',base:'Vetiver, Cedar, White Musk',price:'₹6,200',svg:`
+    <svg width="160" height="300" viewBox="0 0 160 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="vg1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#071830"/><stop offset="28%" stop-color="#0d5898"/><stop offset="55%" stop-color="#2090e8"/>
+          <stop offset="78%" stop-color="#0d5898"/><stop offset="100%" stop-color="#050f20"/>
+        </linearGradient>
+        <linearGradient id="vc1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f0deb0"/><stop offset="60%" stop-color="#c9a96e"/><stop offset="100%" stop-color="#7a5a10"/>
+        </linearGradient>
+        <linearGradient id="vs1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="38%" stop-color="rgba(80,200,255,0.22)"/>
+          <stop offset="52%" stop-color="rgba(160,235,255,0.42)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <radialGradient id="vgl1" cx="50%" cy="60%" r="45%">
+          <stop offset="0%" stop-color="#1878c8" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#1878c8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="80" cy="190" rx="68" ry="82" fill="url(#vgl1)"/>
+      <path d="M16,190 Q12,215 15,238 Q20,258 80,260 Q140,258 145,238 Q148,215 144,190 Q152,152 152,118 Q152,78 140,60 Q130,44 114,38 L112,22 Q118,14 118,4 Q117,-2 80,0 Q43,-2 42,4 Q42,14 48,22 L46,38 Q30,44 20,60 Q8,78 8,118 Q8,152 16,190 Z" fill="url(#vg1)"/>
+      <path d="M20,175 Q18,188 20,200 Q26,170 26,140 Q26,108 34,88 L126,88 Q134,108 134,140 Q134,170 140,200 Q142,188 140,175 Q138,140 138,110 Q138,82 130,66 L30,66 Q22,82 22,110 Q22,140 20,175 Z" fill="#1060b0" opacity="0.38"/>
+      <rect x="44" y="104" width="72" height="98" rx="4" fill="rgba(180,230,255,0.06)" stroke="rgba(80,170,240,0.45)" stroke-width="1"/>
+      <text x="80" y="124" text-anchor="middle" font-family="serif" font-size="7" fill="#80c8f0" letter-spacing="3">AURÉA</text>
+      <line x1="52" y1="130" x2="108" y2="130" stroke="#80c8f0" stroke-width="0.7" opacity="0.5"/>
+      <text x="80" y="155" text-anchor="middle" font-family="serif" font-size="17" fill="#F5EDD8">BRUME</text>
+      <text x="80" y="174" text-anchor="middle" font-family="serif" font-size="14" font-style="italic" fill="#90d0f5">Bleue</text>
+      <text x="80" y="188" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#80c8f0" letter-spacing="1.8">EAU DE TOILETTE</text>
+      <line x1="55" y1="194" x2="105" y2="194" stroke="#80c8f0" stroke-width="0.5" opacity="0.38"/>
+      <text x="80" y="205" text-anchor="middle" font-family="serif" font-size="6" font-style="italic" fill="rgba(245,237,216,0.35)">Maison de Parfum</text>
+      <path d="M16,190 Q12,215 15,238 Q20,258 80,260 Q140,258 145,238 Q148,215 144,190 Q152,152 152,118 Q152,78 140,60 Q130,44 114,38 L112,22 Q118,14 118,4 Q117,-2 80,0 Q43,-2 42,4 Q42,14 48,22 L46,38 Q30,44 20,60 Q8,78 8,118 Q8,152 16,190 Z" fill="url(#vs1)"/>
+      <rect x="46" y="34" width="68" height="7" rx="3.5" fill="url(#vc1)"/>
+      <rect x="15" y="186" width="130" height="7" rx="3.5" fill="url(#vc1)" opacity="0.88"/>
+      <rect x="52" y="0" width="56" height="36" rx="6" fill="url(#vc1)"/>
+      <ellipse cx="80" cy="0" rx="28" ry="7" fill="#f0deb0"/>
+      <rect x="58" y="3" width="9" height="30" rx="4.5" fill="rgba(255,255,255,0.2)"/>
+      <rect x="77" y="-10" width="6" height="12" rx="3" fill="#c9a96e"/>
+      <ellipse cx="80" cy="-10" rx="7" ry="4" fill="#f0deb0"/>
+    </svg>`
+  },
+  {n:'ROSE ÉTERNELLE',t:'Extrait de Parfum · Floral',top:'Pink Pepper, Lychee, Peach',heart:'Grasse Rose, Peony',base:'Patchouli, White Musk',price:'₹11,000',svg:`
+    <svg width="160" height="300" viewBox="0 0 160 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="vg2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#420618"/><stop offset="28%" stop-color="#a01848"/><stop offset="55%" stop-color="#e04080"/>
+          <stop offset="78%" stop-color="#a01848"/><stop offset="100%" stop-color="#380410"/>
+        </linearGradient>
+        <linearGradient id="vc2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f0deb0"/><stop offset="60%" stop-color="#c9a96e"/><stop offset="100%" stop-color="#7a5a10"/>
+        </linearGradient>
+        <linearGradient id="vs2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="38%" stop-color="rgba(255,140,190,0.22)"/>
+          <stop offset="52%" stop-color="rgba(255,200,220,0.44)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <radialGradient id="vgl2" cx="50%" cy="62%" r="44%">
+          <stop offset="0%" stop-color="#c03068" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#c03068" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="80" cy="195" rx="62" ry="80" fill="url(#vgl2)"/>
+      <path d="M32,258 Q30,268 32,280 Q36,294 80,296 Q124,294 128,280 Q130,268 128,258 L126,130 Q130,116 128,96 Q124,78 114,68 L112,48 Q118,40 118,27 Q118,12 80,10 Q42,12 42,27 Q42,40 48,48 L46,68 Q36,78 32,96 Q30,116 34,130 Z" fill="url(#vg2)"/>
+      <path d="M38,230 L37,130 Q39,114 43,100 L117,100 Q121,114 123,130 L122,230 Z" fill="#b02858" opacity="0.38"/>
+      <rect x="46" y="118" width="68" height="96" rx="3" fill="rgba(255,200,225,0.06)" stroke="rgba(220,90,150,0.45)" stroke-width="1"/>
+      <rect x="50" y="122" width="60" height="88" rx="2" fill="none" stroke="rgba(220,90,150,0.2)" stroke-width="0.5"/>
+      <text x="80" y="139" text-anchor="middle" font-family="serif" font-size="7" fill="#f090c0" letter-spacing="3">AURÉA</text>
+      <line x1="54" y1="145" x2="106" y2="145" stroke="#f090c0" stroke-width="0.7" opacity="0.5"/>
+      <text x="80" y="168" text-anchor="middle" font-family="serif" font-size="17" fill="#F5EDD8">ROSE</text>
+      <text x="80" y="186" text-anchor="middle" font-family="serif" font-size="13" font-style="italic" fill="#f5b8d0">Éternelle</text>
+      <text x="80" y="200" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#f090c0" letter-spacing="1.5">EXTRAIT DE PARFUM</text>
+      <circle cx="80" cy="212" r="7" fill="none" stroke="rgba(240,140,180,0.38)" stroke-width="0.8"/>
+      <circle cx="80" cy="212" r="4" fill="none" stroke="rgba(240,140,180,0.25)" stroke-width="0.5"/>
+      <line x1="56" y1="206" x2="104" y2="206" stroke="#f090c0" stroke-width="0.5" opacity="0.3"/>
+      <path d="M32,258 Q30,268 32,280 Q36,294 80,296 Q124,294 128,280 Q130,268 128,258 L126,130 Q130,116 128,96 Q124,78 114,68 L112,48 Q118,40 118,27 Q118,12 80,10 Q42,12 42,27 Q42,40 48,48 L46,68 Q36,78 32,96 Q30,116 34,130 Z" fill="url(#vs2)"/>
+      <rect x="46" y="64" width="68" height="7" rx="3.5" fill="url(#vc2)"/>
+      <rect x="30" y="254" width="100" height="7" rx="3.5" fill="url(#vc2)" opacity="0.88"/>
+      <rect x="54" y="6" width="52" height="40" rx="5" fill="url(#vc2)"/>
+      <ellipse cx="80" cy="6" rx="26" ry="7" fill="#f0deb0"/>
+      <rect x="60" y="10" width="8" height="34" rx="4" fill="rgba(255,255,255,0.2)"/>
+      <rect x="77" y="-6" width="6" height="14" rx="3" fill="#c9a96e"/>
+      <ellipse cx="80" cy="-6" rx="6" ry="3.5" fill="#f0deb0"/>
+    </svg>`
+  },
+  {n:'OUD NOIR',t:'Parfum · Woody Oriental',top:'Black Pepper, Smoky Incense',heart:'Dark Oud, Leather, Tobacco',base:'Labdanum, Benzoin, Musk',price:'₹14,500',svg:`
+    <svg width="160" height="300" viewBox="0 0 160 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="vg3" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0a0604"/><stop offset="25%" stop-color="#2c1a0a"/><stop offset="50%" stop-color="#4a2e12"/>
+          <stop offset="75%" stop-color="#2c1a0a"/><stop offset="100%" stop-color="#080402"/>
+        </linearGradient>
+        <linearGradient id="vc3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f0deb0"/><stop offset="60%" stop-color="#c9a96e"/><stop offset="100%" stop-color="#7a5a10"/>
+        </linearGradient>
+        <linearGradient id="vs3" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="38%" stop-color="rgba(180,130,60,0.22)"/>
+          <stop offset="52%" stop-color="rgba(220,170,80,0.4)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <radialGradient id="vgl3" cx="50%" cy="60%" r="44%">
+          <stop offset="0%" stop-color="#6a4010" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#6a4010" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="80" cy="195" rx="58" ry="78" fill="url(#vgl3)"/>
+      <path d="M36,252 L36,110 Q34,92 38,74 Q44,56 58,48 L58,32 Q54,26 54,16 Q54,6 80,4 Q106,6 106,16 Q106,26 102,32 L102,48 Q116,56 122,74 Q126,92 124,110 L124,252 Q120,268 80,270 Q40,268 36,252 Z" fill="url(#vg3)"/>
+      <path d="M42,230 L42,110 Q40,94 44,80 L116,80 Q120,94 118,110 L118,230 Z" fill="#3a2008" opacity="0.7"/>
+      <rect x="46" y="112" width="68" height="96" rx="2" fill="rgba(201,169,110,0.06)" stroke="rgba(201,169,110,0.38)" stroke-width="1"/>
+      <rect x="50" y="116" width="60" height="88" rx="1.5" fill="none" stroke="rgba(201,169,110,0.16)" stroke-width="0.5"/>
+      <text x="80" y="133" text-anchor="middle" font-family="serif" font-size="7" fill="#C9A96E" letter-spacing="3">AURÉA</text>
+      <line x1="54" y1="139" x2="106" y2="139" stroke="#C9A96E" stroke-width="0.7" opacity="0.5"/>
+      <text x="80" y="162" text-anchor="middle" font-family="serif" font-size="18" fill="#F5EDD8">OUD</text>
+      <text x="80" y="181" text-anchor="middle" font-family="serif" font-size="14" font-style="italic" fill="#d4a060">Noir</text>
+      <text x="80" y="196" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#C9A96E" letter-spacing="2">PARFUM</text>
+      <line x1="58" y1="202" x2="102" y2="202" stroke="#C9A96E" stroke-width="0.5" opacity="0.35"/>
+      <text x="80" y="214" text-anchor="middle" font-family="serif" font-size="6" font-style="italic" fill="rgba(245,237,216,0.35)">Maison de Parfum</text>
+      <path d="M36,252 L36,110 Q34,92 38,74 Q44,56 58,48 L58,32 Q54,26 54,16 Q54,6 80,4 Q106,6 106,16 Q106,26 102,32 L102,48 Q116,56 122,74 Q126,92 124,110 L124,252 Q120,268 80,270 Q40,268 36,252 Z" fill="url(#vs3)"/>
+      <rect x="54" y="44" width="52" height="7" rx="3.5" fill="url(#vc3)"/>
+      <rect x="36" y="248" width="88" height="7" rx="3.5" fill="url(#vc3)" opacity="0.88"/>
+      <rect x="56" y="0" width="48" height="36" rx="3" fill="url(#vc3)"/>
+      <rect x="59" y="3" width="42" height="30" rx="2" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+      <ellipse cx="80" cy="0" rx="24" ry="6" fill="#f0deb0"/>
+      <rect x="62" y="4" width="8" height="28" rx="4" fill="rgba(255,255,255,0.18)"/>
+      <rect x="77" y="-9" width="6" height="11" rx="3" fill="#c9a96e"/>
+      <ellipse cx="80" cy="-9" rx="6" ry="3.5" fill="#f0deb0"/>
+    </svg>`
+  }
+];
+
+// ── VIEWER LOGIC ──────────────────────────────────
+let vIdx=0,vDragging=false,vLX=0,vRotY=0,vRotX=0,vVelY=0,vVelX=0;
+const vBottle=document.getElementById('vBottle');
+const vHint=document.getElementById('vHint');
+
+function loadFrag(i){
+  vIdx=i;
+  const f=FRAGS[i];
+  vBottle.innerHTML=f.svg;
+  vRotY=0;vRotX=0;vVelY=0;vVelX=0;
+  document.getElementById('vN').textContent=f.n;
+  document.getElementById('vT').textContent=f.t;
+  document.getElementById('vTop').textContent=f.top;
+  document.getElementById('vHeart').textContent=f.heart;
+  document.getElementById('vBase').textContent=f.base;
+  document.getElementById('vPrice').textContent=f.price;
+  document.querySelectorAll('.v-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  vHint.style.opacity='0.5';
+}
+loadFrag(0);
+
+document.getElementById('vTabs').addEventListener('click',e=>{
+  const t=e.target.closest('.v-tab');
+  if(t)loadFrag(+t.dataset.i);
+});
+
+const vStage=document.getElementById('vStage');
+vStage.addEventListener('mousedown',e=>{vDragging=true;vLX=e.clientX;vHint.style.opacity='0';e.preventDefault()});
+window.addEventListener('mouseup',()=>vDragging=false);
+window.addEventListener('mousemove',e=>{
+  if(!vDragging)return;
+  const dx=e.clientX-vLX;
+  vVelY=dx*.014;vVelX=0;
+  vRotY+=vVelY;
+  vLX=e.clientX;
+});
+vStage.addEventListener('touchstart',e=>{vDragging=true;vLX=e.touches[0].clientX;vHint.style.opacity='0'},{passive:true});
+window.addEventListener('touchend',()=>vDragging=false);
+window.addEventListener('touchmove',e=>{
+  if(!vDragging)return;
+  const dx=e.touches[0].clientX-vLX;
+  vVelY=dx*.014;vRotY+=vVelY;vLX=e.touches[0].clientX;
+},{passive:true});
+
+// viewer canvas particles
+(function(){
+  const cv=document.getElementById('vCanvas');
+  function sz(){cv.width=cv.parentElement.clientWidth;cv.height=cv.parentElement.clientHeight}
+  sz();new ResizeObserver(sz).observe(cv.parentElement);
+  const ctx=cv.getContext('2d');
+  const P=[];
+  for(let i=0;i<60;i++)P.push({x:Math.random()*800,y:Math.random()*500,r:Math.random()*2+.5,vy:-(Math.random()*.4+.1),a:Math.random()*Math.PI*2});
+  function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{
+      p.y+=p.vy;p.a+=.02;
+      if(p.y<-10){p.y=cv.height+10;p.x=Math.random()*cv.width}
+      const op=(.12+Math.sin(p.a)*.09);
+      ctx.beginPath();ctx.arc(p.x*cv.width/800,p.y*cv.height/500,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(201,169,110,${op})`;ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// viewer animation loop
+let autoT=0;
+(function vLoop(){
+  requestAnimationFrame(vLoop);
+  if(!vDragging){vVelY*=.92;vRotY+=vVelY;vRotY+=.005;}
+  vRotX*=.94;
+  const svg=vBottle.querySelector('svg');
+  if(svg)svg.style.transform=`perspective(700px) rotateY(${vRotY}rad) rotateX(${vRotX}rad)`;
+})();
+
+// ── STORY CANVAS ──────────────────────────────────
+(function(){
+  const cv=document.getElementById('story-canvas');
+  const wrap=cv.parentElement;
+  function sz(){cv.width=wrap.clientWidth;cv.height=wrap.clientHeight}
+  sz();new ResizeObserver(sz).observe(wrap);
+  const ctx=cv.getContext('2d');
+
+  // Draw a large, detailed bottle illustration
+  function draw(){
+    const w=cv.width,h=cv.height;
+    ctx.clearRect(0,0,w,h);
+    const cx=w/2,cy=h/2;
+    const sc=Math.min(w,h)/300;
+
+    // Background radial glow
+    const rg=ctx.createRadialGradient(cx,cy+20*sc,0,cx,cy,160*sc);
+    rg.addColorStop(0,'rgba(180,100,20,0.28)');
+    rg.addColorStop(1,'rgba(10,7,3,0)');
+    ctx.fillStyle=rg;ctx.fillRect(0,0,w,h);
+
+    // Bottle body
+    const bw=90*sc,bh=220*sc;
+    const bx=cx-bw/2,by=cy-bh/2+20*sc;
+
+    const bg=ctx.createLinearGradient(bx,0,bx+bw,0);
+    bg.addColorStop(0,'#5a2800');bg.addColorStop(.3,'#c8780a');
+    bg.addColorStop(.55,'#f0a030');bg.addColorStop(.8,'#c8780a');bg.addColorStop(1,'#4a2000');
+    ctx.fillStyle=bg;
+    ctx.beginPath();
+    ctx.moveTo(bx+10*sc,by+bh);
+    ctx.quadraticCurveTo(bx,by+bh+10*sc,bx+8*sc,by+bh+20*sc);
+    ctx.quadraticCurveTo(bx+20*sc,by+bh+32*sc,cx,by+bh+34*sc);
+    ctx.quadraticCurveTo(bx+bw-20*sc,by+bh+32*sc,bx+bw-8*sc,by+bh+20*sc);
+    ctx.quadraticCurveTo(bx+bw,by+bh+10*sc,bx+bw-10*sc,by+bh);
+    ctx.lineTo(bx+bw-6*sc,by+40*sc);
+    ctx.quadraticCurveTo(bx+bw+4*sc,by+28*sc,bx+bw,by+14*sc);
+    ctx.quadraticCurveTo(bx+bw-4*sc,by,cx+14*sc,by-2*sc);
+    ctx.lineTo(cx+14*sc,by-30*sc);
+    ctx.quadraticCurveTo(cx+18*sc,by-42*sc,cx+18*sc,by-52*sc);
+    ctx.quadraticCurveTo(cx+18*sc,by-62*sc,cx,by-64*sc);
+    ctx.quadraticCurveTo(cx-18*sc,by-62*sc,cx-18*sc,by-52*sc);
+    ctx.quadraticCurveTo(cx-18*sc,by-42*sc,cx-14*sc,by-30*sc);
+    ctx.lineTo(cx-14*sc,by-2*sc);
+    ctx.quadraticCurveTo(bx+4*sc,by,bx,by+14*sc);
+    ctx.quadraticCurveTo(bx-4*sc,by+28*sc,bx+6*sc,by+40*sc);
+    ctx.closePath();
+    ctx.fill();
+
+    // Shine overlay
+    const sg=ctx.createLinearGradient(bx,0,bx+bw,0);
+    sg.addColorStop(0,'transparent');sg.addColorStop(.35,'rgba(255,255,255,.22)');
+    sg.addColorStop(.5,'rgba(255,255,255,.38)');sg.addColorStop(1,'transparent');
+    ctx.fillStyle=sg;
+    ctx.beginPath();
+    ctx.moveTo(bx+10*sc,by+bh);
+    ctx.quadraticCurveTo(bx,by+bh+10*sc,bx+8*sc,by+bh+20*sc);
+    ctx.quadraticCurveTo(bx+20*sc,by+bh+32*sc,cx,by+bh+34*sc);
+    ctx.quadraticCurveTo(bx+bw-20*sc,by+bh+32*sc,bx+bw-8*sc,by+bh+20*sc);
+    ctx.quadraticCurveTo(bx+bw,by+bh+10*sc,bx+bw-10*sc,by+bh);
+    ctx.lineTo(bx+bw-6*sc,by+40*sc);
+    ctx.quadraticCurveTo(bx+bw+4*sc,by+28*sc,bx+bw,by+14*sc);
+    ctx.quadraticCurveTo(bx+bw-4*sc,by,cx+14*sc,by-2*sc);
+    ctx.lineTo(cx+14*sc,by-30*sc);
+    ctx.quadraticCurveTo(cx+18*sc,by-42*sc,cx+18*sc,by-52*sc);
+    ctx.quadraticCurveTo(cx+18*sc,by-62*sc,cx,by-64*sc);
+    ctx.quadraticCurveTo(cx-18*sc,by-62*sc,cx-18*sc,by-52*sc);
+    ctx.quadraticCurveTo(cx-18*sc,by-42*sc,cx-14*sc,by-30*sc);
+    ctx.lineTo(cx-14*sc,by-2*sc);
+    ctx.quadraticCurveTo(bx+4*sc,by,bx,by+14*sc);
+    ctx.quadraticCurveTo(bx-4*sc,by+28*sc,bx+6*sc,by+40*sc);
+    ctx.closePath();
+    ctx.fill();
+
+    // Gold cap
+    const cg=ctx.createLinearGradient(cx-18*sc,0,cx+18*sc,0);
+    cg.addColorStop(0,'#8b6914');cg.addColorStop(.4,'#e8d5a3');cg.addColorStop(.7,'#c9a96e');cg.addColorStop(1,'#8b6914');
+    ctx.fillStyle=cg;
+    ctx.beginPath();ctx.roundRect(cx-18*sc,by-52*sc-36*sc,36*sc,38*sc,5*sc);ctx.fill();
+    // cap dome
+    ctx.beginPath();ctx.ellipse(cx,by-52*sc-36*sc,18*sc,6*sc,0,0,Math.PI*2);ctx.fill();
+
+    // Label rect
+    ctx.strokeStyle='rgba(201,169,110,0.55)';ctx.lineWidth=.8*sc;
+    ctx.strokeRect(bx+12*sc,by+50*sc,66*sc,98*sc);
+    ctx.strokeStyle='rgba(201,169,110,0.2)';ctx.lineWidth=.5*sc;
+    ctx.strokeRect(bx+16*sc,by+54*sc,58*sc,90*sc);
+
+    ctx.textAlign='center';
+    ctx.fillStyle='#C9A96E';ctx.font=`${7*sc}px serif`;ctx.letterSpacing=`${3*sc}px`;
+    ctx.fillText('AURÉA',cx,by+67*sc);
+    ctx.strokeStyle='rgba(201,169,110,0.5)';ctx.lineWidth=.7*sc;
+    ctx.beginPath();ctx.moveTo(bx+18*sc,by+72*sc);ctx.lineTo(bx+72*sc,by+72*sc);ctx.stroke();
+    ctx.fillStyle='#F5EDD8';ctx.font=`300 ${18*sc}px serif`;ctx.letterSpacing='0';
+    ctx.fillText('OUD',cx,by+94*sc);
+    ctx.fillStyle='#d4a060';ctx.font=`italic ${13*sc}px serif`;
+    ctx.fillText('Noir',cx,by+111*sc);
+    ctx.fillStyle='#C9A96E';ctx.font=`${6*sc}px sans-serif`;ctx.letterSpacing=`${2*sc}px`;
+    ctx.fillText('PARFUM',cx,by+124*sc);
+
+    // Gold neck ring
+    const nrg=ctx.createLinearGradient(cx-14*sc,0,cx+14*sc,0);
+    nrg.addColorStop(0,'#8b6914');nrg.addColorStop(.5,'#e8d5a3');nrg.addColorStop(1,'#8b6914');
+    ctx.fillStyle=nrg;
+    ctx.beginPath();ctx.roundRect(cx-14*sc,by-4*sc,28*sc,5*sc,2.5*sc);ctx.fill();
+
+    // Gold base band
+    ctx.fillStyle=nrg;
+    ctx.beginPath();ctx.roundRect(bx+6*sc,by+bh-2*sc,bw-12*sc,6*sc,3*sc);ctx.fill();
+
+    // Floating particles
+    const t=performance.now()*.001;
+    for(let i=0;i<18;i++){
+      const a=(i/18)*Math.PI*2+t*.3;
+      const r=80*sc+Math.sin(t+i)*.10*sc;
+      const px=cx+Math.cos(a)*r;
+      const py=cy+Math.sin(a)*.5*r;
+      const op=.08+Math.sin(t+i)*.05;
+      ctx.beginPath();ctx.arc(px,py,1.5*sc,0,Math.PI*2);
+      ctx.fillStyle=`rgba(201,169,110,${op})`;ctx.fill();
+    }
+  }
+
+  (function loop(){requestAnimationFrame(loop);draw()})();
+})();
+
+// ── TESTIMONIALS ─────────────────────────────────
+let aT=0;
+function setT(i){
+  document.querySelectorAll('.testi').forEach((t,j)=>t.classList.toggle('on',j===i));
+  document.querySelectorAll('.t-dot').forEach((d,j)=>d.classList.toggle('on',j===i));
+  aT=i;
+}
+setInterval(()=>setT((aT+1)%3),5000);
+
+// ── REVEAL ────────────────────────────────────────
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
